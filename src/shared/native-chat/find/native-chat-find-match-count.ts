@@ -1,3 +1,11 @@
+import { buildLocaleLowercaseIndex } from '../../locale-lowercase-index'
+
+export function foldNativeChatFindText(text: string, trackOffsets = true) {
+  const index = buildLocaleLowercaseIndex(text, trackOffsets)
+  index.text = index.text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/ς/g, 'σ')
+  return index
+}
+
 /** Separates text the transcript draws as separate nodes, so a match never spans two. */
 export const NATIVE_CHAT_FIND_SEGMENT_BREAK = '\u0000'
 

@@ -1,7 +1,7 @@
 import { setImmediate } from 'node:timers/promises'
-import { buildLocaleLowercaseIndex } from '../../../shared/locale-lowercase-index'
 import {
   NATIVE_CHAT_FIND_SEGMENT_BREAK,
+  foldNativeChatFindText,
   scanNativeChatFindMatches
 } from '../../../shared/native-chat/find/native-chat-find-match-count'
 import type {
@@ -38,7 +38,7 @@ async function countRows(
   signal?: AbortSignal
 ): Promise<{ counts: number[] | Int32Array; complete: boolean }> {
   signal?.throwIfAborted()
-  const folded = buildLocaleLowercaseIndex(query, false).text
+  const folded = foldNativeChatFindText(query, false).text
   if (!folded || folded.includes(NATIVE_CHAT_FIND_SEGMENT_BREAK)) {
     return { counts: rows.map(() => 0), complete: true }
   }

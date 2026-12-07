@@ -1,3 +1,4 @@
+import { foldNativeChatFindText } from '../../../../../../shared/native-chat/find/native-chat-find-match-count'
 import { createContext, useContext } from 'react'
 
 /** What the chat's Find bar searches for while it's open; '' when closed. Rows that keep text out of
@@ -19,5 +20,8 @@ export function nativeChatFindQuery(query: string): string {
 /** Case-insensitive, as the Find bar matches. */
 export function nativeChatFindHits(text: string, query: string): boolean {
   const search = nativeChatFindQuery(query)
-  return search.length > 0 && text.toLocaleLowerCase().includes(search.toLocaleLowerCase())
+  return (
+    search.length > 0 &&
+    foldNativeChatFindText(text, false).text.includes(foldNativeChatFindText(search, false).text)
+  )
 }

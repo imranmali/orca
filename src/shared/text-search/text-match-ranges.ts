@@ -12,6 +12,7 @@ export function isTextSearchQueryTooLarge(
 
 export type TextMatchOptions = {
   matchCase?: boolean
+  foldCase?: typeof buildLocaleLowercaseIndex
   wholeWord?: boolean
 }
 
@@ -29,7 +30,7 @@ export function findTextMatchRanges(
 
   const ranges = options.matchCase
     ? findCaseSensitiveMatchRanges(text, query)
-    : findCaseInsensitiveMatchRanges(text, query)
+    : findCaseInsensitiveMatchRanges(text, query, options.foldCase)
 
   if (!options.wholeWord) {
     return ranges
@@ -58,10 +59,11 @@ function findCaseSensitiveMatchRanges(
 
 function findCaseInsensitiveMatchRanges(
   text: string,
-  query: string
+  query: string,
+  foldCase = buildLocaleLowercaseIndex
 ): { start: number; end: number }[] {
-  const normalizedText = buildLocaleLowercaseIndex(text)
-  const normalizedQuery = buildLocaleLowercaseIndex(query).text
+  const normalizedText = foldCase(text)
+  const normalizedQuery = foldCase(query, false).text
   const matches: { start: number; end: number }[] = []
   let searchStart = 0
 

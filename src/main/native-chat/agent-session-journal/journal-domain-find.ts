@@ -1,11 +1,13 @@
 import type { AgentJournalRenderItem } from '../../../shared/agent-session/journal/agent-session-journal-types'
-import { buildLocaleLowercaseIndex } from '../../../shared/locale-lowercase-index'
 import { projectStructuredItemToNativeChat } from '../../../shared/agent-session/view/structured-agent-session-projection'
 import {
   nativeChatFindSource,
   nativeChatFindText
 } from '../../../shared/native-chat/find/native-chat-find-text'
-import { scanNativeChatFindMatches } from '../../../shared/native-chat/find/native-chat-find-match-count'
+import {
+  foldNativeChatFindText,
+  scanNativeChatFindMatches
+} from '../../../shared/native-chat/find/native-chat-find-match-count'
 import { hasJournalTextTailTable, hydrateJournalTextTail } from './journal-text-tail'
 import type { JournalSqlScope } from './journal-sql-scope'
 import { JOURNAL_READER_REPLY_BYTE_LIMIT } from './journal-sql-reader-reply-limit'
@@ -154,5 +156,5 @@ function foldFindText({ db, prefix }: JournalSqlScope, payload: unknown): string
   const item = JSON.parse(String(payload)) as AgentJournalRenderItem
   const message = projectStructuredItemToNativeChat(hydrateJournalTextTail(db, prefix, item))
   const source = message && nativeChatFindSource(message)
-  return source ? buildLocaleLowercaseIndex(nativeChatFindText(source), false).text : ''
+  return source ? foldNativeChatFindText(nativeChatFindText(source), false).text : ''
 }

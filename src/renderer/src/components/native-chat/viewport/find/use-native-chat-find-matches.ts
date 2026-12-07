@@ -1,3 +1,4 @@
+import { foldNativeChatFindText } from '../../../../../../shared/native-chat/find/native-chat-find-match-count'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNativeChatViewRef } from '../../pane/ownership/native-chat-view-memory'
 import {
@@ -67,6 +68,7 @@ function visibleTextScope(reuse: Range[]): DomTextSearchScope {
       return reject
     },
     // Highlighted code and fading reply words split text into spans; match across them.
+    foldCase: foldNativeChatFindText,
     joinedTextSelector: `code, ${WORD_GROUP_SELECTOR}`,
     reuse
   }
