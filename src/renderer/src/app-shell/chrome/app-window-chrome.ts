@@ -21,4 +21,4 @@ export const WINDOW_CONTROLS_HEIGHT = hasCustomTitleBar ? '36px' : '0px'
 
 // Only macOS desktop windows need left-side traffic-light clearance.
 export const hasMacTrafficLights = isMac && !isPairedWebClientWindow()
-export const MAC_TRAFFIC_LIGHTS_WIDTH = hasMacTrafficLights ? '80px' : '0px'
+export const MAC_TRAFFIC_LIGHTS_WIDTH = hasMacTrafficLights ? '92px' : '0px'

@@ -2377,7 +2377,7 @@ html.native-shell .app-layout {
 }
 
 .titlebar-traffic-light-pad {
-  width: calc(80px / var(--ui-zoom-factor, 1));
+  width: calc(var(--mac-traffic-lights-width, 0px) / var(--ui-zoom-factor, 1));
   flex-shrink: 0;
 }
 
